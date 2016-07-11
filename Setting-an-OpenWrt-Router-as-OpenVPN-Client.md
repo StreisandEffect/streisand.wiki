@@ -178,5 +178,31 @@ If you started from scratch and you want to enable WiFi (if your router have dua
     uci commit wireless
     wifi reload
 
+12) Related info:
+Just in case the OpenVPN client file change in future:
+The content config at the beggining of a working .ovpn as is (doesn't include any needed modifications):
+
+    client
+    remote 123.456.789.012 636
+    dev tun
+    proto tcp
+    cipher AES-256-CBC
+    auth SHA256
+    resolv-retry infinite
+    nobind
+    persist-key
+    persist-tun
+    ns-cert-type server
+    comp-lzo
+    key-direction 1
+    verb 3
+    route 123.456.789.012 255.255.255.255 net_gateway
+
+Note: 123.456.789.012 represents the Streisand host IP
+
+Configuration Pushed by the OpenVPN Server on Streisand Host (taken from `/var/log/openvpn.log`)
+
+    PUSH: Received control message: 'PUSH_REPLY,redirect-gateway def1,dhcp-option DNS 10.8.0.1,route 10.8.0.0 255.255.255.0,topology net30,ping 10,ping-restart 120,ifconfig 10.8.0.6 10.8.0.5'
+
 
 TODO: Add necessary code to have one WiFi Network with VPN and other without (in a few days)...
