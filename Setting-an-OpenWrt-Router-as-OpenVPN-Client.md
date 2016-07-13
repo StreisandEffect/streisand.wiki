@@ -59,7 +59,7 @@ If you want to autostart OpenVPN at router startup (in some OpenWrt releases com
 
 5) DNS: There is a tricky part with this, you have to choose one of these:
 
-* Use your Wan port default DNS (the one that uses the OpenWrt to resolve domains currently), leave as is.
+* Use your Wan port default DNS (the one that uses the OpenWrt to resolve domains currently), you could leave as is then, but be aware that your DNS queries will be done througth VPN and some ISP DNS Servers are configured to blocks connections attemps from outside their network.
 * Set up fixed DNS on Lan Interface (only for Lan and Wifi Clients)
 * Set up fixed DNS on Wan Interface (will replace the default DNS provided to the Router on Wan Port)
 * Set up two script that use the DNS provided throught the VPN Tunnel on the Streisand host (recommended).
@@ -167,6 +167,9 @@ Start OpenVPN and see what and see what happens:
 
 When you successfully see `Initialization Sequence Completed` you can press `CTRL+C` to exit.
 You can do `traceroute 8.8.8.8` or some other IP to see if you pass throught the VPN or check online your Public IP.
+Important Remarks about testing if it works properly:
+* Please always test VPN using ping, traceroute, wget or browsing to an IP and not browsing to a domain, since you may have a working VPN but not working DNS.
+* If you reboot your router allow a 30-60sec to properly boot and bring up internet (important if you have extroot or a slow router), and additional 30-60sec to bring up VPN.
 
 11) Bonus! Enable WiFi:
 
