@@ -1,8 +1,8 @@
-These instructions are for getting an OpenWrt Router work as OpenVPN Client.
-Computers connected to Lan Ports of the OpenWrt Router will navigate througth the Internet connection of the OpenVPN Server (in this case the Streisand one previusly set up) you need a working Router with OpenWrt based firmware flashed on it (LEDE or eko.one.pl could also work) steps works well on Chaos Calmer 15.05 or 15.05.1.
+These instructions are for getting an OpenWrt Router working as OpenVPN Client.
+Computers connected to Lan Ports of the OpenWrt Router will navigate through the Internet connection of the OpenVPN Server (in this case the Streisand one previously set up) you need a working Router with OpenWrt based firmware flashed on it (LEDE or eko.one.pl could also work) steps works well on Chaos Calmer 15.05 or 15.05.1.
 
 1) You need to `telnet 192.168.1.1` (OpenWrt Router) and set up a password using `passwd`
-You can ommit this if you already have a password and can connect using ssh.
+You can skip this if you already have a password and can connect using ssh.
 
     root@OpenWrt:~# passwd
     Changing password for root
@@ -59,10 +59,10 @@ If you want to autostart OpenVPN at router startup (in some OpenWrt releases com
 
 5) DNS: There is a tricky part with this, you have to choose one of these:
 
-* Use your Wan port default DNS (the one that uses the OpenWrt to resolve domains currently), you could leave as is then, but be aware that your DNS queries will be done througth VPN and some ISP DNS Servers are configured to blocks connections attemps from outside their network.
+* Use your Wan port default DNS (the one that uses the OpenWrt to resolve domains currently), you could leave as is then, but be aware that your DNS queries will be done through VPN and some ISP DNS Servers are configured to blocks connections attemps from outside their network.
 * Set up fixed DNS on Lan Interface (only for Lan and Wifi Clients)
 * Set up fixed DNS on Wan Interface (will replace the default DNS provided to the Router on Wan Port)
-* Set up two script that use the DNS provided throught the VPN Tunnel on the Streisand host (recommended).
+* Set up two script that use the DNS provided through the VPN Tunnel on the Streisand host (recommended).
 
 I recommend the last option, you will use same DNS Server as the Streisand host, you probably should also check  if on the Streisand host are configured Fixed DNS like ones from OpenDNS or Google, you could change this to use Defaults DNS on the Streisand host.
 
@@ -166,9 +166,11 @@ Start OpenVPN and see what and see what happens:
     tail -f /var/log/openvpn.log  # monitor log.
 
 When you successfully see `Initialization Sequence Completed` you can press `CTRL+C` to exit.
-You can do `traceroute 8.8.8.8` or some other IP to see if you pass throught the VPN or check online your Public IP.
+You can do `traceroute 8.8.8.8` or some other IP to see if you pass through the VPN or check online your Public IP.
+
 Important Remarks about testing if it works properly:
-* Please always test VPN using ping, traceroute, wget or browsing to an IP and not browsing to a domain, since you may have a working VPN but not working DNS.
+
+* Please always test VPN using `ping`, `traceroute`, `wget` or even browsing to an IP and not browsing to a domain, since you may have a working VPN but not working DNS.
 * If you reboot your router allow a 30-60sec to properly boot and bring up internet (important if you have extroot or a slow router), and additional 30-60sec to bring up VPN.
 
 11) Bonus! Enable WiFi:
