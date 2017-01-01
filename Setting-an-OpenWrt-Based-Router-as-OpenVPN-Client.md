@@ -1,4 +1,4 @@
-These instructions are for getting an OpenWrt Router working as OpenVPN Client.
+These instructions are for getting an OpenWrt Based Router working as OpenVPN Client (should work for LEDE, Gargoyle and another distributions).
 Computers connected to Lan Ports of the OpenWrt Router will navigate through the Internet connection of the OpenVPN Server (in this case the Streisand one previously set up) you need a working Router with OpenWrt based firmware flashed on it (LEDE or eko.one.pl could also work) steps works well on Chaos Calmer 15.05 or 15.05.1.
 
 1) You need to `telnet 192.168.1.1` (OpenWrt Router) and set up a password using `passwd`
