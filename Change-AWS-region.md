@@ -1,0 +1,1 @@
+How can I change the AWS region? Or is the only way to re-run the streisand script? 
