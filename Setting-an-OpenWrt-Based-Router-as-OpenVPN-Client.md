@@ -4,24 +4,24 @@ Computers connected to Lan Ports of the OpenWrt Router will navigate through the
 1) You need to `telnet 192.168.1.1` (OpenWrt Router) and set up a password using `passwd`
 You can skip this if you already have a password and can connect using ssh.
 
-    root@OpenWrt:~# passwd
-    Changing password for root
-    New password: 
-    Retype password: 
-    Password for root changed by root
+       root@OpenWrt:~# passwd
+       Changing password for root
+       New password: 
+       Retype password: 
+       Password for root changed by root
 
 Now you should be able to ssh the OpenWrt Router `ssh root@192.168.1.1` using the previously typed password.
 
 2) Important: Ensure that you have at least 1MB of free space en `rootfs` on your OpenWrt Device, depending on the OpenWrt version flashed you may need more or less space to set up everything, if you dont have space but you have a USB port on the Router you could use ExtRoot, or try to build a custom image, or even try to write a script to download openvpn to ram on every start.
 
-    root@OpenWrt:~# df -h
-    Filesystem                Size      Used Available Use% Mounted on
-    rootfs                  239.9M     15.8M    207.3M   7% /
+       root@OpenWrt:~# df -h
+       Filesystem                Size      Used Available Use% Mounted on
+       rootfs                  239.9M     15.8M    207.3M   7% /
 
 3) Install OpenVPN (you need internet connection on the OpenWrt Router)
 
-    opkg update
-    opkg install openvpn-openssl # brings openvpn kmod-tun liblzo zlib libopenssl (~1M)
+       opkg update
+       opkg install openvpn-openssl # brings openvpn kmod-tun liblzo zlib libopenssl (~1M)
 
 If you want to autostart OpenVPN at router startup (in some OpenWrt releases comes enabled by default):
 
@@ -29,33 +29,33 @@ If you want to autostart OpenVPN at router startup (in some OpenWrt releases com
 
 4) Run UCI commands to configure as VPN Client:
 
-    # a new OpenVPN instance:
-    uci set openvpn.streisand=openvpn
-    uci set openvpn.streisand.enabled='1'
-    uci set openvpn.streisand.config='/etc/openvpn/streisand.conf'
+       # a new OpenVPN instance:
+       uci set openvpn.streisand=openvpn
+       uci set openvpn.streisand.enabled='1'
+       uci set openvpn.streisand.config='/etc/openvpn/streisand.conf'
 
-    # a new network interface for tun:
-    uci set network.streisandvpn=interface
-    uci set network.streisandvpn.proto='none' #dhcp #none
-    uci set network.streisandvpn.ifname='tun0'
+       # a new network interface for tun:
+       uci set network.streisandvpn=interface
+       uci set network.streisandvpn.proto='none' #dhcp #none
+       uci set network.streisandvpn.ifname='tun0'
 
-    # a new firewall zone (for VPN):
-    uci add firewall zone
-    uci set firewall.@zone[-1].name='vpn'
-    uci set firewall.@zone[-1].input='REJECT'
-    uci set firewall.@zone[-1].output='ACCEPT'
-    uci set firewall.@zone[-1].forward='REJECT'
-    uci set firewall.@zone[-1].masq='1'
-    uci set firewall.@zone[-1].mtu_fix='1'
-    uci add_list firewall.@zone[-1].network='streisandvpn'
+       # a new firewall zone (for VPN):
+       uci add firewall zone
+       uci set firewall.@zone[-1].name='vpn'
+       uci set firewall.@zone[-1].input='REJECT'
+       uci set firewall.@zone[-1].output='ACCEPT'
+       uci set firewall.@zone[-1].forward='REJECT'
+       uci set firewall.@zone[-1].masq='1'
+       uci set firewall.@zone[-1].mtu_fix='1'
+       uci add_list firewall.@zone[-1].network='streisandvpn'
 
-    # enable forwarding from LAN to VPN:
-    uci add firewall forwarding
-    uci set firewall.@forwarding[-1].src='lan'
-    uci set firewall.@forwarding[-1].dest='vpn'
+       # enable forwarding from LAN to VPN:
+       uci add firewall forwarding
+       uci set firewall.@forwarding[-1].src='lan'
+       uci set firewall.@forwarding[-1].dest='vpn'
 
-    # Finally, you should commit UCI changes:
-    uci commit
+       # Finally, you should commit UCI changes:
+       uci commit
 
 5) DNS: There is a tricky part with this, you have to choose one of these:
 
@@ -131,7 +131,7 @@ Finally, you should commit UCI changes:
     cat<<'EOF' > /etc/openvpn/updns
     #!/bin/sh
     mv /tmp/resolv.conf.auto /tmp/resolv.conf.auto.hold
-    echo $foreign_option_1 | sed -e 's/dhcp-option DOMAIN/domain/g' -e 's/dhcp-option DNS/nameserver/g' > /tmp/resolv.conf.auto
+    echo $foreign_option_1 | sed -e 's/dhcp-option DOMAIN/domain/g' -e 's/dhcp-option DNS/nameserver/g' >/tmp/resolv.conf.auto
     echo $foreign_option_2 | sed -e 's/dhcp-option DOMAIN/domain/g' -e 's/dhcp-option DNS/nameserver/g' >> /tmp/resolv.conf.auto
     echo $foreign_option_3 | sed -e 's/dhcp-option DOMAIN/domain/g' -e 's/dhcp-option DNS/nameserver/g' >> /tmp/resolv.conf.auto
     EOF
