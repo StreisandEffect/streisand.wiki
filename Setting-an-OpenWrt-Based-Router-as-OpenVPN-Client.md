@@ -127,7 +127,8 @@ Finally, you should commit UCI changes:
 
 9) If you choose to use the DNS provided by OpenVPN you need to create these two files, (just copy and paste and the code and files will be created):
 
-    # FIX to use DNS provided by OpenVPN server:
+FIX to use DNS provided by OpenVPN server:
+
     cat<<'EOF' > /etc/openvpn/updns
     #!/bin/sh
     mv /tmp/resolv.conf.auto /tmp/resolv.conf.auto.hold
@@ -135,11 +136,14 @@ Finally, you should commit UCI changes:
     echo $foreign_option_2 | sed -e 's/dhcp-option DOMAIN/domain/g' -e 's/dhcp-option DNS/nameserver/g' >> /tmp/resolv.conf.auto
     echo $foreign_option_3 | sed -e 's/dhcp-option DOMAIN/domain/g' -e 's/dhcp-option DNS/nameserver/g' >> /tmp/resolv.conf.auto
     EOF
+
+
     cat<<'EOF' > /etc/openvpn/downdns
     #!/bin/sh
     mv /tmp/resolv.conf.auto.hold /tmp/resolv.conf.auto
     EOF
-    # add execution permission to both files:
+
+Add execution permission to both files:
     chmod 755 /etc/openvpn/updns
     chmod 755 /etc/openvpn/downdns
 
