@@ -144,6 +144,7 @@ FIX to use DNS provided by OpenVPN server:
     EOF
 
 Add execution permission to both files:
+
     chmod 755 /etc/openvpn/updns
     chmod 755 /etc/openvpn/downdns
 
