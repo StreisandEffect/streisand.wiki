@@ -190,7 +190,7 @@ If you started from scratch and you want to enable WiFi (if your router have dua
 
 12) Related info:
 Just in case the OpenVPN client file change in future:
-The content config at the beggining of a working .ovpn as is (doesn't include any needed modifications):
+The content config at the beginning of a working .ovpn as is (doesn't include any needed modifications):
 
     client
     remote 123.456.789.012 636
@@ -219,3 +219,24 @@ TODO: Add necessary code to have one WiFi Network with VPN and other without (in
 
 
 [![braian87](https://avatars3.githubusercontent.com/u/6067040?v=3&s=96)](https://github.com/braian87b) braian87
+
+
+13) Connecting clients behind the client router
+
+Say you're a road warrior and have setup an OpenVPN connection to the server running Streisand. You might want to connect to clients running on the OpenWrt LAN. To do this *on the server running Streisand*:
+
+* Add the following line to `/etc/openvpn/server.con`:
+
+```
+client-config-dir /etc/openvpn/ccd
+```
+
+* Create the `/etc/openvpn/ccd` directory
+
+* Create a client file in the `/etc/openvpn/ccd/` directory corresponding to the client `.opvn` file you used to configure your router as a client. For example if you used: `XXX-XXX-XXX-XXX-direct-2.ovpn` you would create a file called `/etc/openvpn/ccd/client-2`.
+
+* Add the `iroute` option to that file as follows:
+
+```
+
+
