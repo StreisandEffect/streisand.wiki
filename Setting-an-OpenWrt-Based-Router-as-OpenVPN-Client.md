@@ -238,5 +238,8 @@ client-config-dir /etc/openvpn/ccd
 * Add the `iroute` option to that file as follows:
 
 ```
+iroute 192.168.10.0 255.255.255.0
+```
 
+Where `192.168.10.0` is your LAN network. So you will need to adjust appropriately. 
 
